@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.44 (2026-11-27). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.46 (2026-11-29). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -530,6 +530,15 @@ wybranym na stronie bramki / w HA. Projekt może w swoim `CLAUDE.md` ogłosić *
 co zrobiłem”, a nie zalew parametrów; bramka czytała dotąd całą odpowiedź modelu, z PR-ami
 i ścieżkami.
 
+**Znaczniki klocków (widok uproszczony okna).** Obok `Glosowo:` model może dać w odpowiedzi linie zaczynające się od
+`Decyzja:` (co postanowiono i dlaczego), `Problem:` (co nie działa lub blokuje), `Praca:` (co robię teraz albo zaraz;
+na początku dłuższego zadania i przy zmianie podzadania), `Zrobione:` (co jest skończone i sprawdzone) oraz `Pytanie:`
+(czego potrzebuję od właściciela). Jedno zdanie, ta sama polszczyzna co w `Glosowo:` (z diakrytykami, bez ścieżek,
+do 200 znaków), na początku linii, poza blokiem kodu i tabelą. Nie są czytane automatycznie; zbiera je widok klocków
+(`notes/PROJEKT_widok_klocki.md`) i czyta głosem dopiero po wejściu w klocek. Zgodność mierzy `tools/klocki.py --zgodnosc`.
+*Dlaczego:* decyzja użytkownika 2026-11-29 — w aucie chce przeglądać decyzje, problemy i bieżącą pracę jako klocki zamiast
+jednej linijki podsumowania; bez znaczników dałoby się je wyciągać tylko heurystyką z tekstu.
+
 **Routing głosowy między urządzeniami (machine-tag).** Jeśli prompt ma tag `[glos-NAME]`
 (dokłada go strona okna w przeglądarce, `NAME` to identyfikator urządzenia), odpowiedź ma
 postać `Glosowo-NAME:` z tym samym identyfikatorem. Przeglądarka odtwarza tylko linie
@@ -602,6 +611,18 @@ na Sonnecie wykonuje sama to, co zleciłby worker, a decyzje o kierunku i interp
 do wszystkich projektów”) — jakość planu zależy od mocnego modelu, a wykonanie robi tańszy model równie dobrze; podział ogranicza
 zużycie limitu bez utraty jakości decyzji.
 
+**7.13 Materiały dla Marioli na telefon: jedno miejsce w sieci Tailscale.** Pliki, które Claude przygotowuje dla Marioli
+(zlecenia mailem, nauka), kładzie w `D:\claude_projekty\mariola_telefon\mariola\` na komputerze w pracy (GEIH38C), z `index.html`
+z listą materiałów (dopisuje nowy wpis przy każdym nowym pliku). Folder obsługuje lokalny serwer statyczny na `127.0.0.1:8765`
+(autostart: `mariola_telefon.vbs` w folderze Autostart), a `tailscale serve --bg --set-path /mariola http://127.0.0.1:8765`
+(z PowerShella, nie z Git Basha, który przerabia ścieżkę) wystawia go pod `https://desktop-geih38c.taileb4004.ts.net/mariola/`
+tylko w sieci Tailscale. **Nigdy `tailscale funnel`** i nie wystawia się nic poza tym folderem (nie `Z:\Mariolka`). Odpowiedź
+na zlecenie mailem podaje link do konkretnego pliku; wysyłka maila z linkiem tylko przy wyraźnej prośbie (7.7), bo zlecenie
+z maila zakazuje własnych maili. Ograniczenie telefonu Marioli do tego jednego hosta robi właściciel w regułach ACL Tailscale
+(nie da się z CLI). Postęp w aplikacji siedzi w localStorage przeglądarki pod stałym adresem, więc adres się nie zmienia.
+*Dlaczego:* decyzja użytkownika 2026-11-29 — Mariola uczy się na telefonie, a pliki leżały tylko na dysku Z; sieć prywatna
+daje dostęp bez publicznego internetu i bez haseł.
+
 ---
 
 ## 8. RTK (token-optimised CLI)
@@ -656,7 +677,8 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.46 | 2026-11-29 | Reguła 7.13: materiały dla Marioli na telefon przez Tailscale Serve (folder, serwer, adres, zakaz funnel). *Skąd:* decyzja użytkownika 2026-11-29. |
+| 1.45 | 2026-11-29 | Reguła 7.6: znaczniki `Decyzja:`, `Problem:`, `Praca:`, `Zrobione:`, `Pytanie:` w odpowiedziach modelu, zbierane przez widok klocków okna. *Skąd:* decyzja użytkownika 2026-11-29. |
 | 1.44 | 2026-11-27 | Reguła 5.16: recenzja modelami kończy się odświeżeniem jednego artefaktu zbiorczego z zakładką na publikację (rejestr, tytuł i opis w zakładce, zakaz osobnych artefaktów per dokument); powiązanie z artefaktem kalendarza publikacji. *Skąd:* decyzja użytkownika 2026-11-27 (projekt Palet: łączenie recenzji w jedno narzędzie z artefaktem). |
-| 1.43 | 2026-11-23 | Reguła 7.12 zaostrzona: Opus planuje i decyduje, całą resztę wykonują workery Sonnet (nie tylko zadania atomowe); wynik sprawdza zlecający. *Skąd:* decyzja użytkownika 2026-11-23. |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
