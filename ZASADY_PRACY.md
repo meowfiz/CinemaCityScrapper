@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.47 (2026-11-30). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.48 (2026-11-30). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -602,6 +602,13 @@ człowieka (BŁĄD), (b) potrzebna jest decyzja właściciela, albo (c) to zbior
 zadania, o który właściciel prosił). Postęp i zakończenia widać w raporcie dnia, w widoku „Teraz” w HA i w notatkach. Wyjątek: właściciel
 wprost prosi o mail (7.7). *Dlaczego:* decyzja użytkownika 2026-11-13 („to bez sensu i spam”): 13.11 do 11:40 wyszło 19 maili,
 w tym 13 powiadomień kolejki obliczeń o skończonych zadaniach; 12.11: 11, w tym 7 z kolejki.
+**(d) Zatrzymanie pracy autonomicznej.** Gdy praca bez nadzoru (pętla, zlecenie z maila lub planera, agent w tle, zadanie
+oznaczone jako samodzielne) stoi na pytaniu, zgodzie albo zginęła, a nikt nie odpowiedział w ciągu 10 minut, idzie push i mail
+`[STOP] <projekt>` do właściciela (3–5 zdań wg 7.10: od kiedy stoi, co jest zablokowane, jakie pytanie, jak odpowiedzieć, co będzie
+bez odpowiedzi). Wysyła go narzędzie monitora, nie okno, więc zakaz maili w zleceniach z maila zostaje. Ponowienie co 2 h, najwyżej
+3 maile na zatrzymanie i 8 na dobę; godzin ciszy nie ma. Raport dnia liczy zatrzymania i niewysłane alarmy. Okno pracujące samodzielnie
+stawia pytanie linią `Pytanie:` (7.6), bo tylko ona trafia do maila. *Dlaczego:* decyzja użytkownika 2026-11-30 — proste pytanie nie może
+zatrzymać obliczeń na dobę bez wiadomości.
 **To samo dotyczy powiadomień na telefon (HA, ntfy).** Push idzie, gdy trzeba coś zrobić (czeka na zgodę, błąd lub awaria,
 decyzja), gdy kończy się duże zadanie (monitor: od 30 min) albo gdy telefon sam o coś pytał (odpowiedź na pytanie, wynik zlecenia
 z telefonu). Bez pushy o krótkich zadaniach, o agentach w tle i o commicie, który automat wypchnie za chwilę (monitor: dopiero
@@ -688,8 +695,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.48 | 2026-11-30 | Reguła 7.11 (d): zatrzymanie pracy autonomicznej pytaniem, zgodą albo śmiercią procesu (bez odpowiedzi 10 min) = push i mail `[STOP] <projekt>`, ponowienia i limity, raport dnia liczy alarmy. *Skąd:* decyzja użytkownika 2026-11-30 (proste pytanie nie może zatrzymać obliczeń na dobę bez wiadomości). |
 | 1.47 | 2026-11-30 | Reguła 5.17: publikacja pokazuje najpierw działający, wdrożony pomysł; dowody pewne, ale nie dominujące (jedno zdanie z liczbą przy twierdzeniu, szczegóły w suplemencie, 4–5 tabel/rysunków w tekście głównym, zastrzeżenia w jednym miejscu). *Skąd:* decyzja użytkownika 2026-11-30 (praca IST, recenzenci sprawdzają tekst modelami). |
-| 1.46 | 2026-11-29 | Reguła 7.13: materiały dla Marioli na telefon przez Tailscale Serve (folder, serwer, adres, zakaz funnel). *Skąd:* decyzja użytkownika 2026-11-29. |
-| 1.45 | 2026-11-29 | Reguła 7.6: znaczniki `Decyzja:`, `Problem:`, `Praca:`, `Zrobione:`, `Pytanie:` w odpowiedziach modelu, zbierane przez widok klocków okna. *Skąd:* decyzja użytkownika 2026-11-29. |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
