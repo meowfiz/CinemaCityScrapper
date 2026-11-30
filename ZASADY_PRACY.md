@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.46 (2026-11-29). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.47 (2026-11-30). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -455,6 +455,17 @@ jest ujawniany. Zmiana statusu pracy (złożona, wysłana, przyjęta, odrzucona)
 pracy zostawiała czytelnika bez wiedzy, o której publikacji mowa; jeden artefakt z zakładkami daje jedno miejsce na stan
 wszystkich prac.
 
+**5.17 Publikacja: najpierw działający pomysł, dowody pewne, ale nie dominujące.** Praca opisuje rozwiązanie, które działa
+i jest wdrożone, i tak ma brzmieć: problem, rozwiązanie, użycie, dopiero potem dowody. Przy każdym twierdzeniu w tekście
+głównym jedno zdanie z jedną–dwiema liczbami i odesłanie; przedziały, szczegóły testów i analizy idą do suplementu; w tekście
+głównym tylko tabele i rysunki, bez których teza się nie broni (zwykle 4–5); zastrzeżenia zebrane w jednym miejscu (Limits),
+przy twierdzeniach najwyżej krótka klauzula. Rygor nie spada: każda liczba w tekście ma klucz (6.1) i obronę w suplemencie, ale
+liczby, wykresy i analizy nie zalewają tekstu. Przed zgłoszeniem sprawdź, czy po pierwszej stronie czytelnik wie, co system robi
+i że działa, a nie tylko ile liczb padło. Dotyczy każdej publikacji i każdej jej wersji (też krótkiej).
+*Dlaczego:* decyzja użytkownika 2026-11-30 — recenzenci sprawdzają tekst modelami, a praca zalana liczbami, wykresami i analizami
+gubi sens i moc działającego, wdrożonego pomysłu; w IST v6 liczby dominowały, a każda dodatkowa to kolejne miejsce na rozjazd
+wychwycony przez recenzenta-LLM.
+
 ---
 
 ## 6. Prowenienecja
@@ -677,8 +688,8 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.47 | 2026-11-30 | Reguła 5.17: publikacja pokazuje najpierw działający, wdrożony pomysł; dowody pewne, ale nie dominujące (jedno zdanie z liczbą przy twierdzeniu, szczegóły w suplemencie, 4–5 tabel/rysunków w tekście głównym, zastrzeżenia w jednym miejscu). *Skąd:* decyzja użytkownika 2026-11-30 (praca IST, recenzenci sprawdzają tekst modelami). |
 | 1.46 | 2026-11-29 | Reguła 7.13: materiały dla Marioli na telefon przez Tailscale Serve (folder, serwer, adres, zakaz funnel). *Skąd:* decyzja użytkownika 2026-11-29. |
 | 1.45 | 2026-11-29 | Reguła 7.6: znaczniki `Decyzja:`, `Problem:`, `Praca:`, `Zrobione:`, `Pytanie:` w odpowiedziach modelu, zbierane przez widok klocków okna. *Skąd:* decyzja użytkownika 2026-11-29. |
-| 1.44 | 2026-11-27 | Reguła 5.16: recenzja modelami kończy się odświeżeniem jednego artefaktu zbiorczego z zakładką na publikację (rejestr, tytuł i opis w zakładce, zakaz osobnych artefaktów per dokument); powiązanie z artefaktem kalendarza publikacji. *Skąd:* decyzja użytkownika 2026-11-27 (projekt Palet: łączenie recenzji w jedno narzędzie z artefaktem). |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
