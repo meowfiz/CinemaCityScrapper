@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.48 (2026-11-30). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.49 (2026-12-02). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -638,6 +638,7 @@ tylko w sieci Tailscale. **Nigdy `tailscale funnel`** i nie wystawia się nic po
 na zlecenie mailem podaje link do konkretnego pliku; wysyłka maila z linkiem tylko przy wyraźnej prośbie (7.7), bo zlecenie
 z maila zakazuje własnych maili. Ograniczenie telefonu Marioli do tego jednego hosta robi właściciel w regułach ACL Tailscale
 (nie da się z CLI). Postęp w aplikacji siedzi w localStorage przeglądarki pod stałym adresem, więc adres się nie zmienia.
+**Lekcje do słuchania:** tekst czytany wybranym głosem VCC robi skill `czytaj-lekcje` (`project_integration/tools/czytaj_lekcje.py`, dostępny w każdym projekcie): domyślnie strona czyta tekst **na telefonie lekkim głosem** (bez renderowania na serwerze, model pobiera się raz po dotknięciu, głos zmienia się na stronie; silnik i modele w `mariola\glos\`), opcjonalnie nagrania z VCC (`--mode vcc|both`, `mariola\audio\<nazwa>\`); strona `<nazwa>.html` leży obok `index.html`, wpis na liście dopisuje się sam; klony osób trzecich tylko na wyraźną prośbę.
 *Dlaczego:* decyzja użytkownika 2026-11-29 — Mariola uczy się na telefonie, a pliki leżały tylko na dysku Z; sieć prywatna
 daje dostęp bez publicznego internetu i bez haseł.
 
@@ -673,6 +674,7 @@ Każde repo ma te same punkty wejścia, czytane mechanicznie:
 | `project_files/python/tests/` | testy nazywające porażki | CI / meta-projekt (`pytest -q`) |
 | `project_files/run_files/` | artefakty i logi, **nie w repo** | paczka przenoszenia |
 | `tools/ready.py`, `tools/statusline.py` | **konfiguracja MASZYNY**, nie repozytorium: `ready.py --apply` doprowadza maszyne do stanu z repo (klon, nowe repo i klony projektow -- regula 2.12, pack, przelacznik wykonywania, uslugi tla, swiezosc bramki glosowej, wersja dodatku HA, pasek statusu z modelem sesji -- wersja 1.22) i wypisuje w punktach, czego nie umial zrobic sam; `statusline.py --install` wpina pasek zuzycia kontekstu i limitow w `~/.claude/settings.json`, czyli **raz na maszyne, dla wszystkich projektow naraz**. Dlatego tego NIE MA w packu -- pack instaluje pliki DO repozytoriow, a to sa ustawienia maszyny. Skill `start` wola `ready.py --apply`, wiec nowa maszyna nie wymaga pamietania krokow | czlowiek przy nowej maszynie, Claude Code |
+| `tools/czytaj_lekcje.py` (skill `czytaj-lekcje`) | **narzędzie maszyny**, nie pack: plik tekstowy -> audio z VCC + strona z odtwarzaczem (cache po hashu, strona statyczna); skill kopiuje `ready.py --apply` do `~/.claude/skills`, projekt woła narzędzie ścieżką `$PI/tools/` i podaje własny katalog wyjściowy | Claude Code, Mariola (telefon) |
 | `*_provenance.py`, `*_transfer_package.py` | prowenienecja, paczka | — |
 
 Meta-projekt może więc dla każdego repo odczytać: **stan** (`start.md`), **oś czasu**
@@ -695,7 +697,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.49 | 2026-12-02 | Skill i narzędzie `czytaj-lekcje` (tekst -> audio głosem VCC + strona z odtwarzaczem), dopisek w 7.13 i wiersz sekcji 9; rozsyłka przez `ready.py` (MACHINE_SKILLS), nie przez pack. *Skąd:* decyzja użytkownika 2026-12-02 (Mariola ma słuchać lekcji na stronie; feature dostępny w każdym projekcie). |
 | 1.48 | 2026-11-30 | Reguła 7.11 (d): zatrzymanie pracy autonomicznej pytaniem, zgodą albo śmiercią procesu (bez odpowiedzi 10 min) = push i mail `[STOP] <projekt>`, ponowienia i limity, raport dnia liczy alarmy. *Skąd:* decyzja użytkownika 2026-11-30 (proste pytanie nie może zatrzymać obliczeń na dobę bez wiadomości). |
-| 1.47 | 2026-11-30 | Reguła 5.17: publikacja pokazuje najpierw działający, wdrożony pomysł; dowody pewne, ale nie dominujące (jedno zdanie z liczbą przy twierdzeniu, szczegóły w suplemencie, 4–5 tabel/rysunków w tekście głównym, zastrzeżenia w jednym miejscu). *Skąd:* decyzja użytkownika 2026-11-30 (praca IST, recenzenci sprawdzają tekst modelami). |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
