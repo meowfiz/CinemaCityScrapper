@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.49 (2026-12-02). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.50 (2026-12-02). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -638,7 +638,7 @@ tylko w sieci Tailscale. **Nigdy `tailscale funnel`** i nie wystawia się nic po
 na zlecenie mailem podaje link do konkretnego pliku; wysyłka maila z linkiem tylko przy wyraźnej prośbie (7.7), bo zlecenie
 z maila zakazuje własnych maili. Ograniczenie telefonu Marioli do tego jednego hosta robi właściciel w regułach ACL Tailscale
 (nie da się z CLI). Postęp w aplikacji siedzi w localStorage przeglądarki pod stałym adresem, więc adres się nie zmienia.
-**Lekcje do słuchania:** tekst czytany wybranym głosem VCC robi skill `czytaj-lekcje` (`project_integration/tools/czytaj_lekcje.py`, dostępny w każdym projekcie): domyślnie strona czyta tekst **na telefonie lekkim głosem** (bez renderowania na serwerze, model pobiera się raz po dotknięciu, głos zmienia się na stronie; silnik i modele w `mariola\glos\`), opcjonalnie nagrania z VCC (`--mode vcc|both`, `mariola\audio\<nazwa>\`); strona `<nazwa>.html` leży obok `index.html`, wpis na liście dopisuje się sam; klony osób trzecich tylko na wyraźną prośbę.
+**Lekcje do słuchania:** tekst czytany wybranym głosem VCC robi skill `czytaj-lekcje` (`project_integration/tools/czytaj_lekcje.py`, dostępny w każdym projekcie): domyślnie strona czyta tekst **na telefonie lekkim głosem** (bez renderowania na serwerze, model pobiera się raz po dotknięciu, głos zmienia się na stronie; silnik i modele w `mariola\glos\`), opcjonalnie nagrania z VCC (`--mode vcc|both`, `mariola\audio\<nazwa>\`); strona `<nazwa>.html` leży obok `index.html`, wpis na liście dopisuje się sam; do wyboru wszystkie lekkie głosy (jak w aplikacji Auto, aplikacja wewnętrzna).
 *Dlaczego:* decyzja użytkownika 2026-11-29 — Mariola uczy się na telefonie, a pliki leżały tylko na dysku Z; sieć prywatna
 daje dostęp bez publicznego internetu i bez haseł.
 
@@ -697,7 +697,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.50 | 2026-12-02 | Lekcje do słuchania (`czytaj-lekcje`, 7.13): do wyboru wszystkie lekkie głosy jak w aplikacji Auto, nie tylko głos właściciela. *Skąd:* decyzja użytkownika 2026-12-02 (aplikacja wewnętrzna). |
 | 1.49 | 2026-12-02 | Skill i narzędzie `czytaj-lekcje` (tekst -> audio głosem VCC + strona z odtwarzaczem), dopisek w 7.13 i wiersz sekcji 9; rozsyłka przez `ready.py` (MACHINE_SKILLS), nie przez pack. *Skąd:* decyzja użytkownika 2026-12-02 (Mariola ma słuchać lekcji na stronie; feature dostępny w każdym projekcie). |
-| 1.48 | 2026-11-30 | Reguła 7.11 (d): zatrzymanie pracy autonomicznej pytaniem, zgodą albo śmiercią procesu (bez odpowiedzi 10 min) = push i mail `[STOP] <projekt>`, ponowienia i limity, raport dnia liczy alarmy. *Skąd:* decyzja użytkownika 2026-11-30 (proste pytanie nie może zatrzymać obliczeń na dobę bez wiadomości). |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
