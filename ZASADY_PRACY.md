@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.50 (2026-12-02). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.51 (2026-12-03). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -155,7 +155,7 @@ gdy wszystkie bramki trzymaja**: (G1) istnieje notatka `notes/sesje/<dzis>-*.md`
 w ostatnim commicie; (G2) żadna **nowa** ścieżka źródłowa nie zostaje poza commitem w katalogu, do którego commitujemy źródła (inaczej idzie połowa zmiany i drzewo się nie uruchamia); każda zmieniona sciezka lezy w allowliscie (`notes/`, `openspec/`,
 `project_files/python/`, `monitor/`, `.claude/`, `.cursor/`, `CLAUDE.md`, `ZASADY_PRACY.md`) — artefakty,
 logi i pliki nieznane zatrzymuja commit; (G3) `git diff --name-status <upstream>...HEAD` ma zero wierszy `D`;
-(G4) `pytest -q` zielony; (G5) po `git fetch` upstream jest przodkiem HEAD; **gdy nie jest, automat robi
+(G4) `pytest -q` zielony; gdy w pełnym przebiegu padnie od 1 do 5 testów (kod 1), automat raz uruchamia osobno tylko je i przepuszcza, jeśli przejdą, a log wypisuje je jako niestabilne; test, który pada też osobno, zatrzymuje commit (decyzja użytkownika 2026-12-03: pięć pełnych przebiegów z rzędu padło na 1–2 różnych testach przeglądarkowych i czasowych, z których każdy osobno przechodził); (G5) po `git fetch` upstream jest przodkiem HEAD; **gdy nie jest, automat robi
 `git pull --rebase --autostash` i próbuje pushu ponownie** — rebase musi zastosować się czysto,
 a po nim **G3 i G4 są sprawdzane od nowa**, na nowym drzewie. Konflikt = `rebase --abort`,
 commit zostaje lokalny i raport mówi, które pliki rozjeżdżają się. **Nigdy `--force`.**
@@ -697,7 +697,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.51 | 2026-12-03 | Reguła 2.8 (G4): po porażce od 1 do 5 testów w pełnym przebiegu automat raz uruchamia osobno tylko je; przechodzą -> push, z wpisem „niestabilne” w logu; padają osobno -> commit zostaje lokalny. *Skąd:* decyzja użytkownika 2026-12-03 (pięć przebiegów G4 z rzędu padło na różnych testach przeglądarkowych i czasowych, osobno zielonych). |
 | 1.50 | 2026-12-02 | Lekcje do słuchania (`czytaj-lekcje`, 7.13): do wyboru wszystkie lekkie głosy jak w aplikacji Auto, nie tylko głos właściciela. *Skąd:* decyzja użytkownika 2026-12-02 (aplikacja wewnętrzna). |
-| 1.49 | 2026-12-02 | Skill i narzędzie `czytaj-lekcje` (tekst -> audio głosem VCC + strona z odtwarzaczem), dopisek w 7.13 i wiersz sekcji 9; rozsyłka przez `ready.py` (MACHINE_SKILLS), nie przez pack. *Skąd:* decyzja użytkownika 2026-12-02 (Mariola ma słuchać lekcji na stronie; feature dostępny w każdym projekcie). |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
