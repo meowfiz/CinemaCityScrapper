@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.51 (2026-12-03). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.52 (2026-12-04). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -591,7 +591,7 @@ albo na koniec zadania (wynik obliczeń, nowy głos, zlecenie z maila, raport ok
 czy lepiej, czy gorzej, jaki jest problem i co dalej**. Najwyżej kilka liczb, i tylko takich, które to rozstrzygają
 („79% zamiast 80%, czyli gorzej”). Bez identyfikatorów zadań, ścieżek, komend, list parametrów, statystyk zasobów
 i fragmentów logów. Szczegóły zostają w repo, w raporcie albo w dzienniku zadania; mail może wskazać, gdzie są,
-jednym zdaniem. Generatory maili w kodzie mają czystą funkcję treści z testem, że wynik jest krótki.
+jednym zdaniem. Generatory maili w kodzie mają czystą funkcję treści z testem, że wynik jest krótki. **Mail o błędzie mówi zakres:** co padło (jedno zadanie, test albo przebieg z ilu), czy reszta (inne zadania, testy, obliczenia, kolejka) dalej trwa, czy padnięte wznowi się samo, a jeśli tak, to kiedy, i co trzeba zrobić. Bez tego mail brzmi, jakby wszystko stanęło (decyzja użytkownika 2026-12-04).
 *Dlaczego:* prośba użytkownika 2026-10-29 („przestań bombardować mnie liczbami”): maile kolejki obliczeń miały
 po ~5 KB statystyk i 30 linii logu, maile o głosach trzy wskaźniki z trzema miejscami po przecinku. Wynik, który
 interesował, ginął w szumie.
@@ -697,7 +697,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.52 | 2026-12-04 | Reguła 7.10: mail o błędzie mówi zakres (jedno z ilu), czy reszta dalej trwa, czy padnięte wznowi się samo i co zrobić; kolejka obliczeń (`compute.py`) dopisuje to do maili. *Skąd:* decyzja użytkownika 2026-12-04 (mail o padniętym zadaniu brzmiał, jakby padło wszystko). |
 | 1.51 | 2026-12-03 | Reguła 2.8 (G4): po porażce od 1 do 5 testów w pełnym przebiegu automat raz uruchamia osobno tylko je; przechodzą -> push, z wpisem „niestabilne” w logu; padają osobno -> commit zostaje lokalny. *Skąd:* decyzja użytkownika 2026-12-03 (pięć przebiegów G4 z rzędu padło na różnych testach przeglądarkowych i czasowych, osobno zielonych). |
-| 1.50 | 2026-12-02 | Lekcje do słuchania (`czytaj-lekcje`, 7.13): do wyboru wszystkie lekkie głosy jak w aplikacji Auto, nie tylko głos właściciela. *Skąd:* decyzja użytkownika 2026-12-02 (aplikacja wewnętrzna). |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
