@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.54 (2026-12-07). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.55 (2026-12-07). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -490,6 +490,12 @@ wpisu w indeksie = „DO WERYFIKACJI”. Repo publikacyjne zapisuje swój kod ba
 (repo, commit; `literatura.py --base`). *Dlaczego:* decyzja użytkownika 2026-10-22 — 50 PDF-ów JK leżało
 tylko w RibnXtr2026, a 7 repo publikacyjnych nie miało jak na nie wskazać ani odnaleźć swojego kodu.
 
+**6.5 Dorobek właściciela sprawdzamy w CV, nie z pamięci.** Gdy właściciel mówi, że coś było w jakiejś pracy, grancie,
+projekcie lub kursie, albo tekst cytuje jego wcześniejszą pracę, Claude najpierw sprawdza skill `cv` (plik
+`~/.claude/cv/zyciorys-2024-10-22.txt`, poza repozytoriami; nie kopiujemy go do repo ani na zewnątrz, 6.3 stosuje się do braków).
+Zgodne z CV: cytuje dokładnie; brak lub niezgodność: mówi to wprost i pyta. *Dlaczego:* decyzja użytkownika 2026-12-07 —
+wcześniejszy dorobek (44 publikacje, granty) ma jedno źródło; CV ma telefon i datę urodzenia, więc nie idzie do repozytoriów na GitHubie.
+
 ---
 
 ## 7. Komunikacja
@@ -703,7 +709,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.55 | 2026-12-07 | Reguła 6.5: dorobek właściciela sprawdzany w CV (skill `cv`, plik poza repo). *Skąd:* decyzja użytkownika 2026-12-07. |
 | 1.54 | 2026-12-07 | Reguła 7.6: mówimy na „ty”; Claude w rodzaju żeńskim, męskim przy znaczniku `[plec:m]` z oznaczenia głosu. *Skąd:* decyzja użytkownika 2026-12-07. |
-| 1.53 | 2026-12-07 | Reguła 7.9 zaostrzona: odpowiedź na pytanie = decyzja, co właściciel może zrobić, najwyżej 3 punkty, zwykły język, jeden ekran; `Glosowo` obowiązkowe przy `[glos]`. *Skąd:* decyzja użytkownika 2026-12-07 (ściana technicznych punktów, dopytywanie, urwane odpowiedzi). |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
