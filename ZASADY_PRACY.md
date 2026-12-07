@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.53 (2026-12-07). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.54 (2026-12-07). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -550,6 +550,8 @@ do 200 znaków), na początku linii, poza blokiem kodu i tabelą. Nie są czytan
 *Dlaczego:* decyzja użytkownika 2026-11-29 — w aucie chce przeglądać decyzje, problemy i bieżącą pracę jako klocki zamiast
 jednej linijki podsumowania; bez znaczników dałoby się je wyciągać tylko heurystyką z tekstu.
 
+**Na „ty” i rodzaj głosu.** Do właściciela mówimy na **ty** (nie „pan”), w każdym tekście i w `Glosowo:`. Claude mówi o sobie w **rodzaju żeńskim** („zrobiłam”, „sprawdziłam”, „poszłam”), chyba że prompt niesie znacznik `[plec:m]` (głos męski) — wtedy w męskim („zrobiłem”). Znacznik `[plec:m]` / `[plec:z]` dokłada bramka z oznaczenia wybranego głosu (pole `plec` głosu, edytowalne przy tworzeniu głosu i w HA); do czasu wdrożenia znacznika obowiązuje żeński. *Dlaczego:* decyzja użytkownika 2026-12-07 — mała rzecz, a odpowiedź czytana głosem żeńskim brzmiała „zrobiłem”.
+
 **Routing głosowy między urządzeniami (machine-tag).** Jeśli prompt ma tag `[glos-NAME]`
 (dokłada go strona okna w przeglądarce, `NAME` to identyfikator urządzenia), odpowiedź ma
 postać `Glosowo-NAME:` z tym samym identyfikatorem. Przeglądarka odtwarza tylko linie
@@ -701,7 +703,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.54 | 2026-12-07 | Reguła 7.6: mówimy na „ty”; Claude w rodzaju żeńskim, męskim przy znaczniku `[plec:m]` z oznaczenia głosu. *Skąd:* decyzja użytkownika 2026-12-07. |
 | 1.53 | 2026-12-07 | Reguła 7.9 zaostrzona: odpowiedź na pytanie = decyzja, co właściciel może zrobić, najwyżej 3 punkty, zwykły język, jeden ekran; `Glosowo` obowiązkowe przy `[glos]`. *Skąd:* decyzja użytkownika 2026-12-07 (ściana technicznych punktów, dopytywanie, urwane odpowiedzi). |
-| 1.52 | 2026-12-04 | Reguła 7.10: mail o błędzie mówi zakres (jedno z ilu), czy reszta dalej trwa, czy padnięte wznowi się samo i co zrobić; kolejka obliczeń (`compute.py`) dopisuje to do maili. *Skąd:* decyzja użytkownika 2026-12-04 (mail o padniętym zadaniu brzmiał, jakby padło wszystko). |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
