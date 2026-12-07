@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.55 (2026-12-07). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.56 (2026-12-07). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -105,6 +105,18 @@ codziennie o 21:00 PDF mailem ze wszystkich projektów, kolory wg reguł z `open
 *Dlaczego:* decyzja użytkownika 2026-11-12 — zleca dużo rzeczy w wielu oknach i część się gubiła (render głosu
 Karana skończył się 10.11, a przez dwa dni nikt o nim nie wiedział, bo był tylko w opisie notatki); polecenia
 są w śladzie promptów, ale bez linii w notatce nie da się sprawdzić, co z nich wyszło.
+
+**1.8 Po kompaktowaniu reguły odtwarzamy z plików, nie ze streszczenia.** Prompt zaczynający się od „This session is being
+continued from a previous conversation” (albo `compact_boundary` w śladzie) znaczy, że streszczenie mogło zgubić reguły
+zachowania. Zanim Claude odpowie na pierwszy prompt po nim: (1) czyta `## W trakcie (checkpoint)` w dzisiejszej notatce sesji
+i `## Ostatnia sesja` w `notes/start.md`; (2) sprawdza znaczniki w prompcie (`[glos]`, `[glos-NAME]`, `[plec:m]`) i stosuje 7.6
+według tekstu reguły w `ZASADY_PRACY.md`, nie według streszczenia (linia `Glosowo-NAME:`, „ty”, rodzaj głosu); (3) zadania,
+którego nie ma ani w checkpoincie, ani w streszczeniu, nie wznawia, tylko pyta jednym zdaniem.
+*Dlaczego:* pomiar 2026-12-07 (BiometriX2026): 5 automatycznych kompaktowań w 14 dni (214–729 tys. tokenów, po nich 23–30 tys.),
+po 2 z nich Claude nie sięgnął do notatek; po kompaktowaniu z 23.11 odpowiedział tekstem zamiast głosem i dostał „Znowu ten
+sam błąd”. Stan zadań przeżył, zgubiła się reguła zachowania — a tę streszczenie gubi najłatwiej. Wszystkie 5 zdarzyły się
+na Claude Code 2.1.330–2.1.332, czyli przed zmianą z 2.1.334 (1.12.2026), która wg forum obniża domyślny próg z ok. 967 do
+ok. 367 tys. tokenów (do potwierdzenia przez `/autocompact`); kompaktowań będzie więcej, więc reguła jest ważniejsza.
 
 ---
 
@@ -709,7 +721,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.56 | 2026-12-07 | Reguła 1.8: po kompaktowaniu reguły (głos, „ty”, rodzaj) i stan zadania odtwarzane z plików, nie ze streszczenia. *Skąd:* pomiar 5 kompaktowań w 14 dni; po jednym zgubiona reguła głosowa; decyzja użytkownika 2026-12-07. |
 | 1.55 | 2026-12-07 | Reguła 6.5: dorobek właściciela sprawdzany w CV (skill `cv`, plik poza repo). *Skąd:* decyzja użytkownika 2026-12-07. |
-| 1.54 | 2026-12-07 | Reguła 7.6: mówimy na „ty”; Claude w rodzaju żeńskim, męskim przy znaczniku `[plec:m]` z oznaczenia głosu. *Skąd:* decyzja użytkownika 2026-12-07. |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
