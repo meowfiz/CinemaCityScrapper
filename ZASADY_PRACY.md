@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.52 (2026-12-04). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.53 (2026-12-07). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -579,12 +579,16 @@ między zadaniami ani ile konkretne zadanie trwało. Monitor liczy czas po stron
 zadania w `heartbeat.py`, reguła 2.9), ale to widać na telefonie, nie w oknie. Format wybrany,
 by był grepowalny i nie zajmował miejsca.
 
-**7.9 Odpowiedź na pytanie kończy się sekcją w punktach.** Każda odpowiedź na pytanie (nie zlecenie)
-ma na końcu blok: pełne zdania, prosty język, liczby tam gdzie są istotne, zero bełkotu i technikaliów
-niezwiązanych z pytaniem. Punkty zawierają maksymalnie zwartą informację — nie opis procesu dochodzenia,
-nie powtórkę tego, co widać w logach. Jedno zdanie = jeden fakt lub decyzja. *Dlaczego:* prośba
-użytkownika 2026-10-17 — po serii wywołań narzędzi odpowiedź na proste pytanie o stan maszyn
-była zakopana za wydrukami API.
+**7.9 Odpowiedź na pytanie: krótko, zwykłym językiem, od razu to, czego właściciel potrzebuje.** Pytanie (nie zlecenie)
+dostaje odpowiedź w tej kolejności: (1) **decyzja lub wynik** w jednym zdaniu, (2) **co właściciel może teraz zrobić
+albo czego od niego oczekuję**, (3) najwyżej 3 punkty z faktami, które to uzasadniają. Cała odpowiedź mieści się na
+jednym ekranie (zwykle do ok. 10 linii); bez nazw funkcji, ścieżek, numerów linii i opisu drogi dochodzenia, chyba
+że właściciel o nie pyta. Szczegóły techniczne tylko na żądanie albo w notatce. Właściciel nie ma dopytywać o
+precyzję: pierwsza odpowiedź ma być ta precyzyjna. Odpowiedź ma być **zawsze wygenerowana w całości**: gdy
+prompt ma `[glos]`, linia `Glosowo-<id>:` jest obowiązkowa także przy pytaniu bez narzędzi, a zadanie zaczyna się
+od jednej linii `Glosowo`, nie od ciszy. *Dlaczego:* prośba użytkownika 2026-12-07 — dostawał ścianę technicznych
+punktów, musiał dopytywać o prostą odpowiedź, a przy przewijaniu długich odpowiedzi kontekst się urywał; wcześniej
+(2026-10-17) odpowiedź na proste pytanie ginęła za wydrukami API.
 
 **7.10 Mail z podsumowaniem to kilka zdań zwykłej mowy, nie zrzut liczb.** Każdy mail wysyłany automatycznie
 albo na koniec zadania (wynik obliczeń, nowy głos, zlecenie z maila, raport okna) mówi po ludzku: **co wyszło,
@@ -697,7 +701,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.53 | 2026-12-07 | Reguła 7.9 zaostrzona: odpowiedź na pytanie = decyzja, co właściciel może zrobić, najwyżej 3 punkty, zwykły język, jeden ekran; `Glosowo` obowiązkowe przy `[glos]`. *Skąd:* decyzja użytkownika 2026-12-07 (ściana technicznych punktów, dopytywanie, urwane odpowiedzi). |
 | 1.52 | 2026-12-04 | Reguła 7.10: mail o błędzie mówi zakres (jedno z ilu), czy reszta dalej trwa, czy padnięte wznowi się samo i co zrobić; kolejka obliczeń (`compute.py`) dopisuje to do maili. *Skąd:* decyzja użytkownika 2026-12-04 (mail o padniętym zadaniu brzmiał, jakby padło wszystko). |
-| 1.51 | 2026-12-03 | Reguła 2.8 (G4): po porażce od 1 do 5 testów w pełnym przebiegu automat raz uruchamia osobno tylko je; przechodzą -> push, z wpisem „niestabilne” w logu; padają osobno -> commit zostaje lokalny. *Skąd:* decyzja użytkownika 2026-12-03 (pięć przebiegów G4 z rzędu padło na różnych testach przeglądarkowych i czasowych, osobno zielonych). |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
