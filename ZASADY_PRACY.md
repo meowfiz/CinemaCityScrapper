@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.56 (2026-12-07). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.57 (2026-12-08). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -116,7 +116,11 @@ którego nie ma ani w checkpoincie, ani w streszczeniu, nie wznawia, tylko pyta 
 po 2 z nich Claude nie sięgnął do notatek; po kompaktowaniu z 23.11 odpowiedział tekstem zamiast głosem i dostał „Znowu ten
 sam błąd”. Stan zadań przeżył, zgubiła się reguła zachowania — a tę streszczenie gubi najłatwiej. Wszystkie 5 zdarzyły się
 na Claude Code 2.1.330–2.1.332, czyli przed zmianą z 2.1.334 (1.12.2026), która wg forum obniża domyślny próg z ok. 967 do
-ok. 367 tys. tokenów (do potwierdzenia przez `/autocompact`); kompaktowań będzie więcej, więc reguła jest ważniejsza.
+ok. 367 tys. tokenów (u właściciela `/autocompact` pokazał 400k); kompaktowań będzie więcej, więc reguła jest ważniejsza.
+Dlatego moment kompaktowania wybieramy sami: `monitor/straznik_kontekstu.py` (włączony dla wszystkich okien, `config/straznik_kontekstu.json`)
+robi checkpoint i `/compact` z instrukcją przy kontekście > 300 tys., gdy okno skończyło turę i milczy 5 min (okno w pracy, pętla, agent
+w tle i flaga `.claude/nie_kompaktuj` go wykluczają), a `ready.py` ustawia na maszynie `autoCompactWindow` = 1M, żeby automat Claude Code
+nie wyprzedzał strażnika. Kompaktowanie `trigger: auto` w śladzie sesji jest sygnałem, że mechanizm nie zadziałał.
 
 ---
 
@@ -721,7 +725,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.57 | 2026-12-08 | Reguła 1.8 uzupełniona: moment kompaktowania wybiera strażnik kontekstu (próg prewencyjny 300 tys. po 5 min bezczynności, wszystkie okna), a `autoCompactWindow` = 1M jest domyślny na maszynie (`ready.py`). *Skąd:* decyzja użytkownika 2026-12-08 (okno Claude Code ma 400 tys.; strażnik był wyłączony). |
 | 1.56 | 2026-12-07 | Reguła 1.8: po kompaktowaniu reguły (głos, „ty”, rodzaj) i stan zadania odtwarzane z plików, nie ze streszczenia. *Skąd:* pomiar 5 kompaktowań w 14 dni; po jednym zgubiona reguła głosowa; decyzja użytkownika 2026-12-07. |
-| 1.55 | 2026-12-07 | Reguła 6.5: dorobek właściciela sprawdzany w CV (skill `cv`, plik poza repo). *Skąd:* decyzja użytkownika 2026-12-07. |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
