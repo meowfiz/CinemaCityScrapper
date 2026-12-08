@@ -1,6 +1,6 @@
 # ZASADY PRACY — wspólne dla wszystkich projektów
 
-Wersja 1.57 (2026-12-08). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
+Wersja 1.58 (2026-12-08). Jeden plik, wrzucany do każdego repozytorium. Claude czyta go przez
 `@ZASADY_PRACY.md` w `CLAUDE.md`. Projekt zbiorczy (integrujący widok na wszystkie repozytoria)
 polega na **sekcji 9** — stałych ścieżkach i nazwach, po których da się czytać każde repo tak samo.
 
@@ -593,6 +593,13 @@ w pliku, repo ani w rozmowie; limit dzienny, załączniki tylko z katalogu proje
 użytkownika 2026-10-11 („chcę móc wysłać maila z okien"); 2026-10-25 (powtórzona, zniecierpliwiony
 „po raz kolejny"): zlecenie wysłania jest zleceniem wykonania — zgoda jest założona, wstrzymanie na
 wyraźne życzenie. Wyjątki bezpieczeństwa (sekrety, limit, katalog, hasło) zostają.
+**Zlecenie wysłania to słowo „wyślij" (lub równoważne), nie pytanie o treść.** „Czy treść ok?", „wysyłać?", „zatwierdzać?" albo
+„rób zgodnie z rekomendacją" **nie są** zleceniem: odpowiedź to ocena i ewentualna poprawka, a mail zostaje w szkicu, dopóki właściciel
+nie powie „wyślij" po ostatniej wersji treści (po jego edycji szkic czyta się od nowa). **Mail do osoby trzeciej w sprawie naukowej**
+(organizatorzy konferencji, redakcje, recenzenci, instytucje) **Claude nie wysyła sam**: przygotowuje szkic, a właściciel wysyła go ze
+służbowego konta (meow@mat.umk.pl), bo konto Gmail jest prywatne, a afiliacja uczelniana ma być w nagłówku. Wyjątek tylko na wyraźne
+„wyślij to z Gmaila". *Dlaczego:* 2026-12-08 mail do organizatorów DIS 2027 poszedł z prywatnego Gmaila, zanim właściciel skończył edycję;
+pytanie „czy treść ok" zostało odczytane jako zgoda, a właściciel zawsze przełącza nadawcę na adres uczelniany.
 
 **7.8 Zadanie dłuższe niż 2 minuty dostaje stempel czasowy.** Pierwsza linia odpowiedzi: `[HH:MM]`
 (sam czas startu). Ostatnia linia odpowiedzi: `[HH:MM→HH:MM · Nm]` (start→koniec + czas trwania;
@@ -725,7 +732,7 @@ wgranie do wszystkich repo.
 
 | wersja | data | co i skąd |
 |---|---|---|
+| 1.58 | 2026-12-08 | Reguła 7.7: „wyślij” to zlecenie, pytanie o treść („czy ok?”, „wysyłać?”) nim nie jest; mail naukowy do osoby trzeciej przygotowuje Claude, a wysyła właściciel z konta uczelnianego. *Skąd:* 2026-12-08, mail do DIS 2027 poszedł z Gmaila przed końcem edycji. |
 | 1.57 | 2026-12-08 | Reguła 1.8 uzupełniona: moment kompaktowania wybiera strażnik kontekstu (próg prewencyjny 300 tys. po 5 min bezczynności, wszystkie okna), a `autoCompactWindow` = 1M jest domyślny na maszynie (`ready.py`). *Skąd:* decyzja użytkownika 2026-12-08 (okno Claude Code ma 400 tys.; strażnik był wyłączony). |
-| 1.56 | 2026-12-07 | Reguła 1.8: po kompaktowaniu reguły (głos, „ty”, rodzaj) i stan zadania odtwarzane z plików, nie ze streszczenia. *Skąd:* pomiar 5 kompaktowań w 14 dni; po jednym zgubiona reguła głosowa; decyzja użytkownika 2026-12-07. |
 
 Starsze wpisy (pełna tabela 1.0–1.43): `project_integration/notes/ZASADY_HISTORIA.md`.
